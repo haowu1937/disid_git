@@ -1,0 +1,20 @@
+{
+  "job_id": "bootstrap-gpu-006",
+  "worker": "aistar-server2",
+  "code_sha": "40dfd77959cbd9f6ac909c7c0e01754627612cc4",
+  "manifest": "lab/refresh-job.json",
+  "argv": [
+    "python",
+    "lab/refresh_bootstrap.py"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 0,
+    "workers": 1
+  },
+  "timeout_seconds": 180,
+  "artifacts": [
+    "bootstrap.json"
+  ],
+  "acceptance": "Verify the installed runner contains the pinned GPU support revision."
+}
