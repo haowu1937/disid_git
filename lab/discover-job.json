@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python",
+    "lab/ninerec_discover.py"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 0,
+    "workers": 1
+  },
+  "timeout_seconds": 7200,
+  "artifacts": [
+    "discovery.json",
+    "inventory.json"
+  ],
+  "acceptance": "Report accessible search roots, directory count, limits, classified file examples and inventory by domain. Distinguish a missing or unrecognised layout from a valid candidate mapping. Verify published artifact digests before interpreting coverage."
+}
