@@ -75,6 +75,9 @@
 | L004 | NineRec | Bili | TN | TN | Semantic T5 | 原生 T5 | 67736 SIDs | — | 0.107813 | — | 0.063267 | [日志](../logs/finetune) |
 | L005 | NineRec | TN | — | TN | GRID DisRQVAE · nodup | GRID | — | 0.11835139244794846 | 0.16134777665138245 | 0.08492475003004074 | 0.09878957271575928 | [日志](../logs/GRID_disRQVAE_nodup) |
 | L006 | 未注明 | 未注明 | — | 未注明 | GRID DisRQVAE · dedup | GRID | — | 0.11157290637493134 | 0.15729057788848877 | 0.08047997206449509 | 0.09521030634641647 | [日志](../logs/GRID_disRQVAE_dedup) |
+| tn-paired-decode-008 · 42 · TN · A | NineRec | TN | — | TN | Semantic T5 | 全域 trie / 全域物品 | 8752 SID | 0.08030280540299836 | 0.11627331651081095 | 0.056977933338697655 | 0.06864164714710908 | [PR #7](https://github.com/haowu1937/disid_git/pull/7) |
+| tn-paired-decode-008 · 42 · TN · B | NineRec | TN | — | TN | Semantic T5 | 全域 trie / TN 物品 | 8752 SID | 0.08124288753649003 | 0.11795556874969076 | 0.05759866613530031 | 0.06949724884865521 | [PR #7](https://github.com/haowu1937/disid_git/pull/7) |
+| tn-paired-decode-008 · 42 · TN · C | NineRec | TN | — | TN | Semantic T5 | TN trie / TN 物品 | 3197 SID | 0.08124288753649003 | 0.11800504675671664 | 0.05759866613530031 | 0.06951155120016271 | [PR #7](https://github.com/haowu1937/disid_git/pull/7) |
 
 ¹ Amazon 迁移组的小节标题写 FHCKM → Scientific，逐行的微调与测试列写 TN。待运行产物核实后再修正。NineRec 早期迁移小节标题为 Bili10K → TN，逐行保留 Bili 或 Bili_10K。联合训练中 all 的聚合权重未知，Bili_50K 采用原文件完整表的名称，前表重复项只计一次。GRID dedup 日志只给测试指标，数据集未标明。
 
@@ -108,6 +111,19 @@
 两个域共享 132 个完整 SID。另有 330 个原始 item ID 在两个域中重号，每个重号在两域的 SID 均不同；此双域文件若用于仅按原始 item ID 建索引的序列加载器，后读入的记录会覆盖前一条。[序列加载代码](../src/data_loading/semantic_dataset.py#L275)
 
 历史记录 H014（TN 直接训练）为 3,302 个候选，L002（TN 直接训练）与 L004（Bili → TN 微调）均为 67,736 个候选，三者各评测 20,211 条样本。当前三份仓库映射均无法重现这两个候选数，历史配置指定路径在 2 号机上也未找到对应文件。独立碰撞日志记录另一份全域文件有 69,628 条物品记录和 67,736 个唯一 SID。L002 与 L004 的候选数相同，但运行日志缺少候选内容指纹，两个集合是否完全一致尚待核实。[历史碰撞日志](../logs/ninerec_collision_analysis)
+
+### tn-paired-decode-008 · TN 配对解码
+
+A、B、C 三组共用 seed 42、第 126 轮 checkpoint 和完整 TN 测试集。训练共 141 轮、61,943 个滑窗，在 2,048 个验证样本上按 TN nDCG@10 选模（最佳 0.15087419295852025）。测试用户 20,211，beam 10。全域为 QB + TN（9,455 条物品记录、8,752 个唯一 SID），TN 为 3,334 条物品记录、3,197 个唯一 SID。每个 SID 按固定哈希优先级选一个物品。[训练配置](https://github.com/haowu1937/disid_git/blob/bec006c4d7447d82acf9641e43797e97887ee2e2/configs/train_t5_TN.yaml) · [配对评测代码](https://github.com/haowu1937/disid_git/blob/bec006c4d7447d82acf9641e43797e97887ee2e2/lab/paired_decode.py) · [样本、目录及 checkpoint SHA-256](https://github.com/haowu1937/disid_git/blob/d1bf70e9e230fac8297b66cbd0fdee05e32a4c94/results/tn-paired-decode-008/paired.json)
+
+同一批测试用户上计算绝对指标差，括号内为按用户配对 bootstrap 2,000 次得到的 95% 区间。
+
+| 指标 | C − A | C − B |
+| --- | --- | --- |
+| recall@5 | 0.000940082 [0.000544258, 0.001385384] | 0.000000000 [0.000000000, 0.000000000] |
+| recall@10 | 0.001731730 [0.001187472, 0.002325466] | 0.000049478 [0.000000000, 0.000148434] |
+| ndcg@5 | 0.000620733 [0.000345955, 0.000933032] | 0.000000000 [0.000000000, 0.000000000] |
+| ndcg@10 | 0.000869904 [0.000560738, 0.001203822] | 0.000014302 [0.000000000, 0.000042907] |
 
 ## Tokenizer 训练结果
 
