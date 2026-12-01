@@ -1,0 +1,21 @@
+{
+  "job_id": "tn-paired-decode-008",
+  "worker": "aistar-server2",
+  "code_sha": "bec006c4d7447d82acf9641e43797e97887ee2e2",
+  "manifest": "lab/paired-full.json",
+  "argv": [
+    "python",
+    "lab/paired_decode.py"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 1,
+    "workers": 1,
+    "device": "GPU-9a5d5d10-6b30-def8-7bf7-53c624e31541"
+  },
+  "timeout_seconds": 28800,
+  "artifacts": [
+    "paired.json"
+  ],
+  "acceptance": "Require GPU 0, complete TN test (20,211 users, 61,943 sliding windows), fixed checkpoint, one seed, all 3 paired arms, 3,197/8,752 TN/global SIDs, catalog and sample fingerprints and paired 95% confidence intervals."
+}
