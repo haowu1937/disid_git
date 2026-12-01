@@ -5,7 +5,6 @@ import shutil
 from pathlib import Path
 from typing import Dict, List, Optional
 
-import tfrecord
 
 
 # ============================================================
@@ -165,6 +164,8 @@ def write_partition(records: List[Dict[str, object]], output_dir: Path, part_idx
 
     tmp_tfrecord = output_dir / f"partition_{part_idx:05d}.tfrecord"
     final_tfrecord_gz = output_dir / f"partition_{part_idx:05d}.tfrecord.gz"
+
+    import tfrecord
 
     writer = tfrecord.TFRecordWriter(str(tmp_tfrecord))
     try:
