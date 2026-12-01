@@ -1,0 +1,11 @@
+{
+  "job_id": "tn-paired-decode-008",
+  "worker": "aistar-server2",
+  "pr": 7,
+  "result_sha": "415dc26fbc4d0f228142a82f90a25210aeaa0533",
+  "merge_sha": "d1bf70e9e230fac8297b66cbd0fdee05e32a4c94",
+  "request_sha256": "379ec704aba5b997bed94bf3d588d58214949bad7f9c385d178f3b265730f6ed",
+  "paired_sha256": "24b179c829ac2bd47c8ad8d1dcb7d71bde41809edba8829b366c160d3ba0c983",
+  "result_json_sha256": "9c4aadeb4360df3da1c6e7bee8c27a79d37910c62c4b1944d7b45dbc8bdf4701",
+  "decision": "Accepted full TN paired test on aistar-server2. The requested and executed code revision, request digest and paired artifact digest match. One allocated V100 evaluated all three arms with the same epoch-126 checkpoint, seed 42, 61,943 training windows, 20,211 TN test users and 8,752 global / 3,197 TN candidate SIDs. The four source and sample fingerprints match the preceding audit run. All paired point differences agree with the arm means."
+}
