@@ -1,0 +1,20 @@
+{
+  "job_id": "tn-gpu-smoke-007",
+  "worker": "aistar-server2",
+  "host": "aistar-server2",
+  "request_sha256": "307e4a96368e8af5cbdfe0d58222b39d66b7bbcfe41a21228766425f9fb1091a",
+  "requested_sha": "8b2f626ad1f1ad84d3bbf38d8b77ea2705882b7f",
+  "actual_sha": "8b2f626ad1f1ad84d3bbf38d8b77ea2705882b7f",
+  "status": "completed",
+  "stage": "export",
+  "main_started": true,
+  "compute_exit_code": 0,
+  "elapsed_seconds": 16.06,
+  "artifacts": {
+    "paired.json": "3358b38128fe7ecae49ea488c6ba69aba8f5c448ecabdba50f1171e4310fabcb"
+  },
+  "error": null,
+  "log_path": "/home/hao/disid-lab/jobs/tn-gpu-smoke-007/compute.log",
+  "output_dir": "/home/hao/disid-lab/jobs/tn-gpu-smoke-007/output",
+  "finished": "2026-12-01T16:22:22.694188+00:00"
+}

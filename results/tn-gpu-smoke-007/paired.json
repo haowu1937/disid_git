@@ -1,0 +1,112 @@
+{
+  "protocol": "TN trained from scratch; QB+TN SID export; one item per SID by fixed hash priority",
+  "smoke": true,
+  "split": "valid",
+  "samples": 32,
+  "seed": 42,
+  "train_windows": 256,
+  "validation_samples": 32,
+  "best_epoch": 1,
+  "best_val_ndcg10": 0.0,
+  "epochs_run": 1,
+  "beam": 10,
+  "measures": [
+    "recall@5",
+    "recall@10",
+    "ndcg@5",
+    "ndcg@10"
+  ],
+  "sid_counts": [
+    8752,
+    3197
+  ],
+  "raw_sha256": "306eac596a69506f701c509a951f505711bb726e3db1c9afc20fac51f6be1505",
+  "full_test_sha256": "62b7e557f6a4bb023593612362cd41c0922cc2f54f98e0b5b7e7d03343e16cd5",
+  "tn_file_sha256": "097d4c811b58e6ec17370b8884f055cfbb7ac4bce00a293a7f683731c02951df",
+  "all_file_sha256": "c46bc72202c4bd6a8fe21cdb2859cc09e60f6bbec9a984661eb657aeec5e56eb",
+  "checkpoint_sha256": "fb2ad086868f34e8dc430efc1d5fa732abf8e6abb0f1dbd339a9bf869929469c",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "visible_device": "GPU-9a5d5d10-6b30-def8-7bf7-53c624e31541",
+  "metrics": {
+    "all_trie_all_items": {
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "ndcg@5": 0.0,
+      "ndcg@10": 0.0
+    },
+    "all_trie_tn_items": {
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "ndcg@5": 0.0,
+      "ndcg@10": 0.0
+    },
+    "tn_trie_tn_items": {
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "ndcg@5": 0.0,
+      "ndcg@10": 0.0
+    }
+  },
+  "paired_comparisons": {
+    "tn_minus_all_trie_all_items": {
+      "recall@5": {
+        "delta": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall@10": {
+        "delta": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg@5": {
+        "delta": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg@10": {
+        "delta": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "tn_minus_all_trie_tn_items": {
+      "recall@5": {
+        "delta": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall@10": {
+        "delta": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg@5": {
+        "delta": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg@10": {
+        "delta": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}
