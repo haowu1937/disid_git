@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "lab/refresh_bootstrap.py"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 0,
+    "workers": 1
+  },
+  "timeout_seconds": 180,
+  "artifacts": [
+    "bootstrap.json"
+  ],
+  "acceptance": "Verify the installed runner contains the pinned GPU support revision."
+}
