@@ -1,0 +1,20 @@
+{
+  "job_id": "tn-paired-decode-008",
+  "worker": "aistar-server2",
+  "host": "aistar-server2",
+  "request_sha256": "379ec704aba5b997bed94bf3d588d58214949bad7f9c385d178f3b265730f6ed",
+  "requested_sha": "bec006c4d7447d82acf9641e43797e97887ee2e2",
+  "actual_sha": "bec006c4d7447d82acf9641e43797e97887ee2e2",
+  "status": "completed",
+  "stage": "export",
+  "main_started": true,
+  "compute_exit_code": 0,
+  "elapsed_seconds": 3899.73,
+  "artifacts": {
+    "paired.json": "24b179c829ac2bd47c8ad8d1dcb7d71bde41809edba8829b366c160d3ba0c983"
+  },
+  "error": null,
+  "log_path": "/home/hao/disid-lab/jobs/tn-paired-decode-008/compute.log",
+  "output_dir": "/home/hao/disid-lab/jobs/tn-paired-decode-008/output",
+  "finished": "2026-12-01T17:29:07.721879+00:00"
+}
