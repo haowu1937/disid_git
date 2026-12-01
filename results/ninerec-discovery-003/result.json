@@ -1,0 +1,21 @@
+{
+  "job_id": "ninerec-discovery-003",
+  "worker": "aistar-server2",
+  "host": "aistar-server2",
+  "request_sha256": "bac3b135317f2d0dd83d8b4e31c676f0c44cfc45e46b9393d0e9c5bd1b234d3d",
+  "requested_sha": "2051f78c9ffaae15870cb16dedd0659c85468067",
+  "actual_sha": "2051f78c9ffaae15870cb16dedd0659c85468067",
+  "status": "completed",
+  "stage": "export",
+  "main_started": true,
+  "compute_exit_code": 0,
+  "elapsed_seconds": 2.04,
+  "artifacts": {
+    "discovery.json": "d1f97435b0fee3f863aabc0cfb7ca7c7971b193be84b369c922195f4c5b160da",
+    "inventory.json": "df44390cac1b67664e712a2dee225fee70053731c639c145e69cee6c81e16326"
+  },
+  "error": null,
+  "log_path": "/home/hao/disid-lab/jobs/ninerec-discovery-003/compute.log",
+  "output_dir": "/home/hao/disid-lab/jobs/ninerec-discovery-003/output",
+  "finished": "2026-12-01T15:52:09.262953+00:00"
+}

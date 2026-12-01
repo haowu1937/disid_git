@@ -1,0 +1,81 @@
+{
+  "domain_status": {
+    "Bili": {
+      "embedding_files": 0,
+      "aligned_unique_candidate_maps": 0,
+      "splits": 0
+    },
+    "QB": {
+      "embedding_files": 0,
+      "aligned_unique_candidate_maps": 0,
+      "splits": 0
+    },
+    "TN": {
+      "embedding_files": 0,
+      "aligned_unique_candidate_maps": 0,
+      "splits": 0
+    }
+  },
+  "embedding_versions": [],
+  "candidate_maps": [],
+  "splits": [],
+  "artifact_count": 11,
+  "artifact_examples": [
+    {
+      "path": "/home/hao/disid_git/src/generation/~/FRec/DisenID/sid/semantic_ids_all.pt",
+      "bytes": 382163
+    },
+    {
+      "path": "/home/hao/disid_git/src/generation/~/FRec/DisenID/sid/semantic_ids_domain_0.pt",
+      "bytes": 197548
+    },
+    {
+      "path": "/home/hao/disid_git/src/generation/~/FRec/DisenID/sid/semantic_ids_domain_1.pt",
+      "bytes": 108332
+    },
+    {
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=SASRec_--dataset=DisenSIDs_--data_path=|home|shared|semantic_ids-May-14-2026_16-37-3e99db.pth",
+      "bytes": 115971298
+    },
+    {
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=SASRec_--dataset=NineRec_--data_path=|home|oleg|repos|CdR|NineRe-May-13-2026_14-31-c956c3.pth",
+      "bytes": 15838690
+    },
+    {
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=SASRec_--dataset=NineRec_--data_path=|home|oleg|repos|CdR|NineRe-May-13-2026_15-14-cfa4f3.pth",
+      "bytes": 1276642
+    },
+    {
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=SASRec_--dataset=NineRec_--data_path=|home|oleg|repos|CdR|NineRe-May-13-2026_15-18-c2296f.pth",
+      "bytes": 1276642
+    },
+    {
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=SASRec_--dataset=NineRec_--data_path=|home|oleg|repos|CdR|NineRe-May-13-2026_15-22-6c8e2c.pth",
+      "bytes": 1276642
+    },
+    {
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=SASRec_--dataset=NineRec_--data_path=|home|shared|semantic_ids_e-May-13-2026_13-59-725a66.pth",
+      "bytes": 1276642
+    },
+    {
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=TIGER_--dataset=DisenSIDs_--data_path=|home|shared|semantic_ids_-May-13-2026_16-01-fa805b.pth",
+      "bytes": 18423192
+    },
+    {
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-|home|hao|FRec|graphstructuredcodes|main.py_--model=SASRec_--dataset=NineRec_--d-May-13-2026_10-15-eb42fa.pth",
+      "bytes": 1276194
+    }
+  ],
+  "entrypoint_evidence_count": 1,
+  "entrypoint_examples": [
+    {
+      "path": "/home/hao/graphstructuredcodes/genrec/datasets/NineRec/config.yaml",
+      "markers": [
+        "Bili_500K"
+      ]
+    }
+  ],
+  "historical_joint_entrypoint": "requires matching the run to its config/checkpoint and score",
+  "full_report": "/home/hao/disid-lab/jobs/ninerec-discovery-003/output/inventory-full.json",
+  "full_sha256": "bb0fc74c29475cabda32d535ab7bad8f65d58a1eda4f2c268a155deb0c566bb9"
+}
