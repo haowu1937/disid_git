@@ -1,0 +1,20 @@
+{
+  "job_id": "tn-paired-inputs-005",
+  "worker": "aistar-server2",
+  "code_sha": "8281091925a09b27981c1358a7005624d7c142f9",
+  "manifest": "lab/paired-inputs.json",
+  "argv": [
+    "python",
+    "lab/check_paired_inputs.py"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 0,
+    "workers": 1
+  },
+  "timeout_seconds": 600,
+  "artifacts": [
+    "inputs.json"
+  ],
+  "acceptance": "Confirm TN input coverage and report installed training dependencies."
+}
