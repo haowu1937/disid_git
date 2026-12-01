@@ -1,0 +1,20 @@
+{
+  "job_id": "ninerec-catalog-004",
+  "worker": "aistar-server2",
+  "host": "aistar-server2",
+  "request_sha256": "d4a07c05c74847cd828169e6a5caa63fa4a6eb03180b6a5f33b260e008f80f3c",
+  "requested_sha": "6f8068e71542e1b51bcbf9a74aa5c07591189e46",
+  "actual_sha": "6f8068e71542e1b51bcbf9a74aa5c07591189e46",
+  "status": "completed",
+  "stage": "export",
+  "main_started": true,
+  "compute_exit_code": 0,
+  "elapsed_seconds": 4.04,
+  "artifacts": {
+    "audit.json": "3691cb0f2d181de9ded6212ca36c27ca6af86998c0323f3769b39759e1acb34f"
+  },
+  "error": null,
+  "log_path": "/home/hao/disid-lab/jobs/ninerec-catalog-004/compute.log",
+  "output_dir": "/home/hao/disid-lab/jobs/ninerec-catalog-004/output",
+  "finished": "2026-12-01T16:00:11.020890+00:00"
+}
