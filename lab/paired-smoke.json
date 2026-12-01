@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python",
+    "lab/paired_decode.py",
+    "--smoke"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 1,
+    "workers": 1,
+    "device": "GPU-9a5d5d10-6b30-def8-7bf7-53c624e31541"
+  },
+  "timeout_seconds": 900,
+  "artifacts": [
+    "paired.json"
+  ],
+  "acceptance": "Verify training, paired validation decoding, device, input and SID fingerprints; validation smoke scores are not test results."
+}
