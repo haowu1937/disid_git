@@ -1,0 +1,20 @@
+{
+  "job_id": "bootstrap-gpu-006",
+  "worker": "aistar-server2",
+  "host": "aistar-server2",
+  "request_sha256": "62e46ba8001415d008b93f2924f4d98fb2700ad9742f57b65b619973738577b9",
+  "requested_sha": "40dfd77959cbd9f6ac909c7c0e01754627612cc4",
+  "actual_sha": "40dfd77959cbd9f6ac909c7c0e01754627612cc4",
+  "status": "completed",
+  "stage": "export",
+  "main_started": true,
+  "compute_exit_code": 0,
+  "elapsed_seconds": 2.04,
+  "artifacts": {
+    "bootstrap.json": "8d13559ef95733a3ad3690e5fc6ab1cd8dc0d72eba7c998b847f7b8f1c08c35a"
+  },
+  "error": null,
+  "log_path": "/home/hao/disid-lab/jobs/bootstrap-gpu-006/compute.log",
+  "output_dir": "/home/hao/disid-lab/jobs/bootstrap-gpu-006/output",
+  "finished": "2026-12-01T16:19:26.265687+00:00"
+}
