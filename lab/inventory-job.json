@@ -1,0 +1,8 @@
+{
+  "argv": ["python", "lab/ninerec_inventory.py"],
+  "environment": "frec-gpu",
+  "resources": {"gpu": 0, "workers": 1},
+  "timeout_seconds": 7200,
+  "artifacts": ["inventory.json"],
+  "acceptance": "Verify the full inventory digest, all three domain entries, reported missing data, ID alignment/coverage, checkpoint inventory and evidence for the joint evaluation entry point. Missing assets are findings; do not mark the experiment reproducible without matching evidence."
+}
