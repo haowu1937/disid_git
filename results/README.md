@@ -95,6 +95,20 @@
 | L005 | tiger_train_flat · 3 层 | — | — | — | — | 12.513312339782715 | [测试日志](../logs/GRID_disRQVAE_nodup) |
 | L006 | dedup（日志名） | — | — | — | — | 11.899174690246582 | [测试日志](../logs/GRID_disRQVAE_dedup) |
 
+### NineRec 解码候选核验
+
+`ninerec-catalog-004` 在 `aistar-server2` 上调用原生 T5 的 `build_sid_mappings`。它逐行读取配置文件指向的 SID 映射，每个不同的完整 SID 在解码前缀树中占一个候选。以下三份仓库文件的 SHA-256 与服务器副本一致。联合文件内嵌的域顺序为 QB、TN，两份单域文件的物品到 SID 映射分别与联合文件中的对应域完全一致。[验收记录](https://github.com/haowu1937/disid_git/pull/3)
+
+| 仓库映射文件 | 域 | 域内物品记录数 | 唯一完整 SID 数 |
+| --- | --- | ---: | ---: |
+| `semantic_ids_domain_0.pt` | QB | 6,121 | 5,687 |
+| `semantic_ids_domain_1.pt` | TN | 3,334 | 3,197 |
+| `semantic_ids_all.pt` | QB + TN | 9,455 | 8,752 |
+
+两个域共享 132 个完整 SID。另有 330 个原始 item ID 在两个域中重号，每个重号在两域的 SID 均不同；此双域文件若用于仅按原始 item ID 建索引的序列加载器，后读入的记录会覆盖前一条。[序列加载代码](../src/data_loading/semantic_dataset.py#L275)
+
+历史记录 H014（TN 直接训练）为 3,302 个候选，L002（TN 直接训练）与 L004（Bili → TN 微调）均为 67,736 个候选，三者各评测 20,211 条样本。当前三份仓库映射均无法重现这两个候选数，历史配置指定路径在 2 号机上也未找到对应文件。独立碰撞日志记录另一份全域文件有 69,628 条物品记录和 67,736 个唯一 SID。L002 与 L004 的候选数相同，但运行日志缺少候选内容指纹，两个集合是否完全一致尚待核实。[历史碰撞日志](../logs/ninerec_collision_analysis)
+
 ## Tokenizer 训练结果
 
 每份训练日志取最后一个有数值的 epoch，同时列出最低物品碰撞率及其 epoch。完成状态以日志中的 final checkpoint 为准。“截断”表示日志止于该轮。碰撞率按 0–1 表示，item 指落入碰撞桶的物品占比，group 指发生碰撞的不同 SID 占比。日志链接保留逐层及逐 epoch 明细。YAML 按运行命令、实验名或输出路径关联，表示仓内对应配置版本；以日志确认当次生效的值。
