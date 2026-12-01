@@ -164,6 +164,19 @@ def deliver(job):
         tmp.write_text(git("rev-parse","HEAD",cwd=dest))
         tmp.replace(prhead)
     commit=prhead.read_text().strip()
+    if os.environ.get("DISID_DELIVERY") == "branch":
+        ref = "refs/heads/" + branch
+        remote = git("ls-remote", "--refs", "origin", ref)
+        expected = commit + "\t" + ref
+        if not remote:
+            # Create only if the ref is still absent when the server accepts the push.
+            git("push", "--force-with-lease=" + ref + ":", "origin", commit + ":" + ref)
+            remote = git("ls-remote", "--refs", "origin", ref)
+        if remote != expected:
+            raise RuntimeError("Unexpected remote result branch: " + remote)
+        record(job, stage="delivered", result_branch=branch, result_sha=commit)
+        print("Published", branch, commit, flush=True)
+        return
     args=["gh","pr","list","--repo",GITHUB,"--base","lab-results","--head",branch,"--state","all",
           "--json","state,url,headRefOid"]
     matches=json.loads(run(*args))
