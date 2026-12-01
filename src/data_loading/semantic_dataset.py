@@ -3,7 +3,6 @@ import os
 from typing import Any, Dict, List, Optional
 
 import torch
-import tfrecord
 from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import Dataset
 
@@ -240,6 +239,8 @@ class SeqDataset(Dataset):
         self.min_seq_len = min_seq_len
         self.max_seq_len = max_seq_len
         self.drop_last_item_for_target = drop_last_item_for_target
+
+        import tfrecord
 
         obj = torch.load(semantic_id_pt_path, map_location="cpu")
 
