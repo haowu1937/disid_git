@@ -1,0 +1,15 @@
+{
+  "job_id": "ninerec-catalog-004",
+  "worker": "aistar-server2",
+  "request_sha256": "d4a07c05c74847cd828169e6a5caa63fa4a6eb03180b6a5f33b260e008f80f3c",
+  "result_sha": "615af0a2b7b4c9c33d676be7d98ecdfc334c2300",
+  "merge_sha": "a03b5bb1c00154441b65fd6b2c1aa9e5e585d6bb",
+  "pr": 3,
+  "decision": "Accepted candidate counts and file comparison for the two-domain checkout exports. Historical training file identity remains unresolved.",
+  "verified": [
+    "requested and actual code SHA",
+    "request and artifact SHA-256",
+    "exact per-domain membership and union",
+    "domain order in embedded export config"
+  ]
+}
