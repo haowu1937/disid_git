@@ -1,0 +1,9 @@
+{
+  "job_id": "tn-gpu-smoke-007",
+  "worker": "aistar-server2",
+  "pr": 6,
+  "result_sha": "3fd89e131cf8344c13918c4429fc995ffb38801f",
+  "merge_sha": "58ca5d8b5e7c9f8dedb72bc27c42a7a013bb5945",
+  "request_sha256": "307e4a96368e8af5cbdfe0d58222b39d66b7bbcfe41a21228766425f9fb1091a",
+  "decision": "Server2 trained one batch on its assigned V100 and executed all three validation decoding arms. The 32 validation examples verify execution only; the full experiment is tn-paired-decode-008."
+}
