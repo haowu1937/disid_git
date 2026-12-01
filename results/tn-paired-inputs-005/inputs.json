@@ -1,0 +1,31 @@
+{
+  "imports": {
+    "transformers": "4.56.1",
+    "tfrecord": "ModuleNotFoundError(\"No module named 'tfrecord'\")",
+    "yaml": "6.0.2",
+    "src.downstream.train_t5": "ModuleNotFoundError(\"No module named 'tfrecord'\")"
+  },
+  "raw_inputs": {
+    "TN": {
+      "path": "/home/hao/graphstructuredcodes/cache/NineRec/TN/TN_behaviour.tsv",
+      "exists": true,
+      "counts": {
+        "rows": 20211,
+        "eligible_rows": 20211,
+        "fully_covered_rows": 20211,
+        "events": 122576,
+        "covered_events": 122576
+      },
+      "unique_users": 20211,
+      "sha256": "306eac596a69506f701c509a951f505711bb726e3db1c9afc20fac51f6be1505"
+    },
+    "QB": {
+      "path": "/home/hao/graphstructuredcodes/cache/NineRec/QB/QB_behaviour.tsv",
+      "exists": false
+    }
+  },
+  "hardware": [
+    "0, GPU-9a5d5d10-6b30-def8-7bf7-53c624e31541, Tesla V100-SXM2-32GB, 32768 MiB, 0 MiB, 0 %"
+  ],
+  "slurm_job_id": null
+}

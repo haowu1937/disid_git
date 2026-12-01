@@ -1,0 +1,20 @@
+{
+  "job_id": "tn-paired-inputs-005",
+  "worker": "aistar-server2",
+  "host": "aistar-server2",
+  "request_sha256": "e2734779e5e1290c5a818f89042f940f9ff82abb002799a4364bc3a6aeaa991d",
+  "requested_sha": "8281091925a09b27981c1358a7005624d7c142f9",
+  "actual_sha": "8281091925a09b27981c1358a7005624d7c142f9",
+  "status": "completed",
+  "stage": "export",
+  "main_started": true,
+  "compute_exit_code": 0,
+  "elapsed_seconds": 4.05,
+  "artifacts": {
+    "inputs.json": "b70a94666e930818e213222e2d9d629a6279f723fe2866a333259f76e1d55d9c"
+  },
+  "error": null,
+  "log_path": "/home/hao/disid-lab/jobs/tn-paired-inputs-005/compute.log",
+  "output_dir": "/home/hao/disid-lab/jobs/tn-paired-inputs-005/output",
+  "finished": "2026-12-01T16:18:11.483754+00:00"
+}
