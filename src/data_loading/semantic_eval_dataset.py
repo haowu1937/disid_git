@@ -3,7 +3,6 @@ import os
 from typing import Dict, List, Optional
 
 import torch
-import tfrecord
 from torch.utils.data import Dataset
 
 from src.data_loading.semantic_dataset import collate_next_item_t5_batch
@@ -39,6 +38,8 @@ class NextItemEvalDataset(Dataset):
         self.skip_unknown_items = skip_unknown_items
         self.min_seq_len = min_seq_len
         self.max_seq_len = max_seq_len
+
+        import tfrecord
 
         obj = torch.load(semantic_id_pt_path, map_location="cpu")
 
