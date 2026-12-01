@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import random
+import subprocess
 import sys
 
 import numpy as np
@@ -34,6 +34,32 @@ TN = CATALOG / "semantic_ids_domain_1.pt"
 ALL = CATALOG / "semantic_ids_all.pt"
 TSV = Path.home() / "graphstructuredcodes/cache/NineRec/TN/TN_behaviour.tsv"
 OUT = Path(os.environ["LAB_OUTPUT"])
+
+
+class Progress:
+    """Publish aggregate training status without blocking result delivery on a Git outage."""
+    def __init__(self):
+        self.job = OUT.parent.name
+        self.path = OUT.parent / "progress-worktree"
+
+    def update(self, **fields):
+        branch = "refs/heads/progress/" + self.job
+        try:
+            if not self.path.exists():
+                subprocess.run(["git", "worktree", "add", "--detach", str(self.path), "origin/lab-results"],
+                               cwd=REPO, check=True, capture_output=True, timeout=20)
+            folder = self.path / "progress"
+            folder.mkdir(exist_ok=True)
+            status = dict(job=self.job, gpu=torch.cuda.get_device_name(), **fields)
+            name = folder / (self.job + ".json")
+            name.write_text(json.dumps(status, indent=2) + "\n")
+            for args in (["add", str(name.relative_to(self.path))],
+                         ["-c", "user.name=DisID Runner", "-c", "user.email=runner@localhost",
+                          "commit", "-m", "Report paired decoding progress"],
+                         ["push", "origin", "HEAD:" + branch]):
+                subprocess.run(["git", *args], cwd=self.path, check=True, capture_output=True, timeout=25)
+        except (OSError, subprocess.SubprocessError) as exc:
+            print("Progress publication deferred:", type(exc).__name__, flush=True)
 
 
 def file_hash(path):
@@ -163,10 +189,13 @@ def main(smoke):
     every = 1 if smoke else cfg["evaluation"]["eval_every_n"]
     best_score, stale = -1.0, 0
     checkpoint = OUT / "best.pt"
+    progress = Progress()
     for epoch in range(1, n_epochs + 1):
         loss, _ = run_one_epoch(model, loader, optimizer, torch.device("cuda"), width, True,
                                 tc["grad_clip_norm"], tc["log_every_steps"], epoch, "train")
         print(f"epoch={epoch} train_loss={loss:.6f}", flush=True)
+        if not smoke and (epoch == 1 or epoch % 10 == 0):
+            progress.update(stage="training", epoch=epoch, train_loss=loss, training_windows=len(train), test_users=len(test))
         if epoch % every:
             continue
         val_scores = score(model, valid[:32 if smoke else 2048], tries, winners, width, False)
@@ -180,6 +209,8 @@ def main(smoke):
             if stale >= tc["early_stopping_patience"]:
                 break
     model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True)["model_state_dict"])
+    if not smoke:
+        progress.update(stage="paired_test", best_epoch=best_epoch, epochs_run=epoch, best_val_ndcg10=best_score)
     samples = valid[:32] if smoke else test
     rows = score(model, samples, tries, winners, width, True)
     metrics, comparisons = summarize(rows)
