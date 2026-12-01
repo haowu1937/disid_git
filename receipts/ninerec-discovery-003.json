@@ -1,0 +1,14 @@
+{
+  "job_id": "ninerec-discovery-003",
+  "worker": "aistar-server2",
+  "request_sha256": "bac3b135317f2d0dd83d8b4e31c676f0c44cfc45e46b9393d0e9c5bd1b234d3d",
+  "result_sha": "5fbddced32e5b2cd3dbdd70a651dd5809baefc05",
+  "merge_sha": "a7ca9bcb277d2adcf332866ce0e0ad566acdff02",
+  "pr": 2,
+  "decision": "Accepted discovery and inventory of the scanned paths. Source datasets and historical experiment identity are unresolved.",
+  "verified": [
+    "requested and actual code SHA",
+    "request SHA-256",
+    "published discovery.json and inventory.json SHA-256"
+  ]
+}
