@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "lab/check_paired_inputs.py"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 0,
+    "workers": 1
+  },
+  "timeout_seconds": 600,
+  "artifacts": [
+    "inputs.json"
+  ],
+  "acceptance": "Confirm TN input coverage and report installed training dependencies."
+}
