@@ -1,0 +1,115 @@
+{
+  "scanned_directories": 6128,
+  "limits": {
+    "depth_cap": 245
+  },
+  "matches": {
+    "sid_or_checkpoint": 6,
+    "possible_dataset": 10,
+    "run_configuration": 2
+  },
+  "examples": [
+    {
+      "kind": "sid_or_checkpoint",
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=TIGER_--dataset=DisenSIDs_--data_path=|home|shared|semantic_ids_-May-13-2026_16-01-fa805b.pth"
+    },
+    {
+      "kind": "sid_or_checkpoint",
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=SASRec_--dataset=NineRec_--data_path=|home|shared|semantic_ids_e-May-13-2026_13-59-725a66.pth"
+    },
+    {
+      "kind": "sid_or_checkpoint",
+      "path": "/home/hao/graphstructuredcodes/ckpt/genrec_default-main.py_--model=SASRec_--dataset=DisenSIDs_--data_path=|home|shared|semantic_ids-May-14-2026_16-37-3e99db.pth"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/disid_git/scripts/input_collision_check_output_ninerec/collision_examples_thr_0_97.csv"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/disid_git/scripts/input_collision_check_output_ninerec/collision_examples_thr_0_999.csv"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/disid_git/scripts/input_collision_check_output_ninerec/collision_examples_thr_0_99.csv"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/disid_git/scripts/input_collision_check_output_ninerec/collision_examples_thr_0_95.csv"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/disid_git/scripts/input_collision_check_output_ninerec/collision_examples_thr_0_9.csv"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/disid_git/scripts/input_collision_check_output_ninerec/collision_examples_thr_0_995.csv"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/graphstructuredcodes/experiments/2026-04-24_sweep_pretrained_sids_Bili10K/results_latest.jsonl"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/graphstructuredcodes/experiments/2026-04-24_sweep_pretrained_sids_Bili10K/results.jsonl"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/graphstructuredcodes/experiments/2026-04-24_sweep_pretrained_sids_Bili10K/results_archived.jsonl"
+    },
+    {
+      "kind": "possible_dataset",
+      "path": "/home/hao/graphstructuredcodes/cache/NineRec/TN/TN_behaviour.tsv"
+    },
+    {
+      "kind": "run_configuration",
+      "path": "/home/hao/graphstructuredcodes/genrec/datasets/DisenSIDs/config.yaml"
+    },
+    {
+      "kind": "run_configuration",
+      "path": "/home/hao/graphstructuredcodes/genrec/datasets/NineRec/config.yaml"
+    },
+    {
+      "kind": "sid_or_checkpoint",
+      "path": "/home/hao/disid_git/src/generation/~/FRec/DisenID/sid/semantic_ids_domain_0.pt"
+    },
+    {
+      "kind": "sid_or_checkpoint",
+      "path": "/home/hao/disid_git/src/generation/~/FRec/DisenID/sid/semantic_ids_all.pt"
+    },
+    {
+      "kind": "sid_or_checkpoint",
+      "path": "/home/hao/disid_git/src/generation/~/FRec/DisenID/sid/semantic_ids_domain_1.pt"
+    }
+  ],
+  "existing_search_roots": [
+    "/home/hao"
+  ],
+  "unavailable_search_root_count": 46,
+  "unavailable_search_root_examples": [
+    "/home/shared/ninerec",
+    "/mnt/data_2/data_oleg/recsys/ninerec/Downstream_datasets",
+    "/data/hao",
+    "/data/data_hao",
+    "/data/ninerec",
+    "/data/NineRec",
+    "/data/DisenID",
+    "/data/FRec",
+    "/data/Downstream_datasets",
+    "/data/recsys/ninerec",
+    "/data/datasets/ninerec",
+    "/home/shared/hao"
+  ],
+  "data_roots": [
+    "/home/hao/graphstructuredcodes/cache/DisenSIDs",
+    "/home/hao/graphstructuredcodes/cache/NineRec"
+  ],
+  "artifact_directories": [
+    "/home/hao/disid_git/src/generation/~/FRec/DisenID/sid",
+    "/home/hao/graphstructuredcodes/ckpt",
+    "/home/hao/graphstructuredcodes/genrec/datasets/DisenSIDs",
+    "/home/hao/graphstructuredcodes/genrec/datasets/NineRec"
+  ],
+  "full_report": "/home/hao/disid-lab/jobs/ninerec-discovery-003/output/discovery-full.json",
+  "full_sha256": "53eb4e26ebdfefa6dbc55c1266c4c2645f6158833d3992cd7e5ede8f0f59507c"
+}
