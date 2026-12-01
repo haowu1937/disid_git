@@ -1,0 +1,9 @@
+{
+  "job_id": "tn-paired-inputs-005",
+  "worker": "aistar-server2",
+  "pr": 4,
+  "result_sha": "fa7f25f313455f592051a54ae53ce7c85c846530",
+  "merge_sha": "2eb60ac1ec618a3469888e3167a5971f77f00b4f",
+  "request_sha256": "e2734779e5e1290c5a818f89042f940f9ff82abb002799a4364bc3a6aeaa991d",
+  "decision": "Verified all 20,211 TN histories and 122,576 interactions have SID coverage. The TSV reader uses the native split and bypasses the missing TFRecord dependency."
+}
