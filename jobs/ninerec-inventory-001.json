@@ -1,0 +1,20 @@
+{
+  "job_id": "ninerec-inventory-001",
+  "worker": "aistar-server0",
+  "code_sha": "2ba594302c75ed99e63154f6fd72839f11c622f3",
+  "manifest": "lab/inventory-job.json",
+  "argv": [
+    "python",
+    "lab/ninerec_inventory.py"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 0,
+    "workers": 1
+  },
+  "timeout_seconds": 7200,
+  "artifacts": [
+    "inventory.json"
+  ],
+  "acceptance": "Verify the full inventory digest, all three domain entries, reported missing data, ID alignment/coverage, checkpoint inventory and evidence for the joint evaluation entry point. Missing assets are findings; do not mark the experiment reproducible without matching evidence."
+}
