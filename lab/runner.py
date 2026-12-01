@@ -64,8 +64,11 @@ def inspect_manifest(task,work):
     spec=json.loads((work/path).read_text())
     if any(task.get(k)!=v for k,v in spec.items()):
         raise ValueError("request differs from pinned code manifest")
-    if spec["resources"]["gpu"]!=0:
-        raise ValueError("installed runner profile is CPU only")
+    gpu_count = spec["resources"]["gpu"]
+    if gpu_count not in (0, 1):
+        raise ValueError("This runner supports at most one GPU")
+    if gpu_count == 1 and not re.fullmatch(r"[0-9]+|GPU-[a-fA-F0-9-]+", str(spec["resources"].get("device", ""))):
+        raise ValueError("Single-GPU jobs must declare a device in their pinned manifest")
     return spec
 
 
@@ -94,7 +97,8 @@ def execute(job):
             argv[0]=sys.executable
         stage="compute"
         log=job/"compute.log"
-        env={**os.environ,"LAB_OUTPUT":str(out),"PYTHONUNBUFFERED":"1","CUDA_VISIBLE_DEVICES":""}
+        device = str(spec["resources"]["device"]) if spec["resources"]["gpu"] else ""
+        env={**os.environ,"LAB_OUTPUT":str(out),"PYTHONUNBUFFERED":"1","CUDA_VISIBLE_DEVICES":device}
         with log.open("ab") as stream:
             child=sp.Popen(argv,cwd=work,env=env,stdout=stream,stderr=sp.STDOUT,start_new_session=True)
             launched=True
