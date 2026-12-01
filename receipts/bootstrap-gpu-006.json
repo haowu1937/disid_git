@@ -1,0 +1,9 @@
+{
+  "job_id": "bootstrap-gpu-006",
+  "worker": "aistar-server2",
+  "pr": 5,
+  "result_sha": "8532df953f4c44c22909dfddf8a5bf7f8074bab8",
+  "merge_sha": "c6cbba4b5352f1639e5cfadd4019edb13ed1a926",
+  "request_sha256": "62e46ba8001415d008b93f2924f4d98fb2700ad9742f57b65b619973738577b9",
+  "decision": "Verified the bootstrap fast-forward to the requested runner revision on aistar-server2."
+}
