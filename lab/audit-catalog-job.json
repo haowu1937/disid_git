@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "lab/audit_sid_catalogs.py"
+  ],
+  "environment": "frec-gpu",
+  "resources": {
+    "gpu": 0,
+    "workers": 1
+  },
+  "timeout_seconds": 600,
+  "artifacts": [
+    "audit.json"
+  ],
+  "acceptance": "Check the three discovered file hashes against the pinned repository, catalogue sizes and exact bindings across the combined and split exports, domain IDs, checkpoint metadata and availability of historical configured paths."
+}
