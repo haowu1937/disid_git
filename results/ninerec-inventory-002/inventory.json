@@ -1,0 +1,29 @@
+{
+  "domain_status": {
+    "Bili": {
+      "embedding_files": 0,
+      "aligned_unique_candidate_maps": 0,
+      "splits": 0
+    },
+    "QB": {
+      "embedding_files": 0,
+      "aligned_unique_candidate_maps": 0,
+      "splits": 0
+    },
+    "TN": {
+      "embedding_files": 0,
+      "aligned_unique_candidate_maps": 0,
+      "splits": 0
+    }
+  },
+  "embedding_versions": [],
+  "candidate_maps": [],
+  "splits": [],
+  "artifact_count": 0,
+  "artifact_examples": [],
+  "entrypoint_evidence_count": 0,
+  "entrypoint_examples": [],
+  "historical_joint_entrypoint": "requires matching the run to its config/checkpoint and score",
+  "full_report": "/home/hao/disid-lab/jobs/ninerec-inventory-002/output/inventory-full.json",
+  "full_sha256": "d53fbf6d2fef51f87439499c227732bf105e96ccc50a0da5902e57910d9a3ef9"
+}
